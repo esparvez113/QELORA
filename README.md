@@ -60,55 +60,10 @@
 
 ## 🚀 How to Run
 
-### Option 1: Download & Install via Terminal (macOS Apple Silicon, 14.2+)
-
-Run this command in **Terminal** to download `QELORA-2.7.3.dmg`, install `QELORA.app` to `/Applications`, and launch it:
-
-```bash
-curl -fL "https://github.com/esparvez113/QELORA/releases/download/v2.7.3/QELORA-2.7.3.dmg" -o ~/Downloads/QELORA-2.7.3.dmg && \
-MNT=$(mktemp -d /tmp/qelora.XXXXXX) && \
-hdiutil attach ~/Downloads/QELORA-2.7.3.dmg -nobrowse -readonly -mountpoint "$MNT" -quiet && \
-rm -rf /Applications/QELORA.app && \
-ditto "$MNT/QELORA.app" /Applications/QELORA.app && \
-xattr -cr /Applications/QELORA.app && \
-hdiutil detach "$MNT" -quiet && rmdir "$MNT" && \
-open /Applications/QELORA.app
-```
-
-Or download only the `.dmg` to `~/Downloads` and open it manually:
+Download `QELORA-2.7.3.dmg` to `~/Downloads` and open it:
 
 ```bash
 curl -fL "https://github.com/esparvez113/QELORA/releases/download/v2.7.3/QELORA-2.7.3.dmg" -o ~/Downloads/QELORA-2.7.3.dmg && open ~/Downloads/QELORA-2.7.3.dmg
-```
-
-> If you already installed `QELORA.app` manually and macOS shows a Gatekeeper prompt, run:
-> ```bash
-> xattr -cr /Applications/QELORA.app && open /Applications/QELORA.app
-> ```
-
-### Option 2: Download Android APK via Terminal
-
-Download `QELORA-Android.apk` to `~/Downloads`:
-
-```bash
-curl -fL "https://github.com/esparvez113/QELORA/releases/download/v2.7.3/QELORA-Android.apk" -o ~/Downloads/QELORA-Android.apk
-```
-
-Or install directly onto a connected Android device via ADB:
-
-```bash
-curl -fL "https://github.com/esparvez113/QELORA/releases/download/v2.7.3/QELORA-Android.apk" -o /tmp/QELORA-Android.apk && adb install -r /tmp/QELORA-Android.apk
-```
-
-### Option 3: Clone & Build from Source
-
-Requires Apple Silicon macOS 14.2+ with Xcode Command Line Tools (`swiftc`) and `node`, `yt-dlp`, `ffmpeg` placed in `vendor/bin/`:
-
-```bash
-git clone https://github.com/esparvez113/QELORA.git
-cd QELORA
-./build-app.sh
-open QELORA.app
 ```
 
 ---
