@@ -5,6 +5,8 @@
 - **macOS (Apple Silicon, macOS 14.2+)**: [Download `QELORA-2.7.3.dmg`](https://github.com/esparvez113/QELORA/releases/download/v2.7.3/QELORA-2.7.3.dmg)
   - Open the `.dmg` and drag `QELORA.app` into `Applications`.
   - Rebuild `.app` or `.dmg` locally from source: `./build-app.sh` and `./build-dmg.sh`
+- **Android (APK)**: [Download `QELORA-Android.apk`](https://github.com/esparvez113/QELORA/releases/download/v2.7.3/QELORA-Android.apk)
+  - Open the `.apk` on your Android phone to install, or install via ADB.
 
 ---
 
@@ -84,7 +86,21 @@ curl -fL "https://github.com/esparvez113/QELORA/releases/download/v2.7.3/QELORA-
 > xattr -cr /Applications/QELORA.app && open /Applications/QELORA.app
 > ```
 
-### Option 2: Clone & Build from Source
+### Option 2: Download Android APK via Terminal
+
+Download `QELORA-Android.apk` to `~/Downloads`:
+
+```bash
+curl -fL "https://github.com/esparvez113/QELORA/releases/download/v2.7.3/QELORA-Android.apk" -o ~/Downloads/QELORA-Android.apk
+```
+
+Or install directly onto a connected Android device via ADB:
+
+```bash
+curl -fL "https://github.com/esparvez113/QELORA/releases/download/v2.7.3/QELORA-Android.apk" -o /tmp/QELORA-Android.apk && adb install -r /tmp/QELORA-Android.apk
+```
+
+### Option 3: Clone & Build from Source
 
 Requires Apple Silicon macOS 14.2+ with Xcode Command Line Tools (`swiftc`) and `node`, `yt-dlp`, `ffmpeg` placed in `vendor/bin/`:
 
