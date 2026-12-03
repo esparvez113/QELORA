@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-PROJECT_DIR="/Users/parvez/.gemini/antigravity/scratch/SpotifyYTMusic"
+PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
 APP_NAME="QELORA.app"
 APP_DIR="${PROJECT_DIR}/${APP_NAME}"
 LEGACY_APP="${PROJECT_DIR}/Spotytube.app"

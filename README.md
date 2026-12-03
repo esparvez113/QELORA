@@ -58,21 +58,41 @@
 
 ## 🚀 How to Run
 
-### Option 1: Launch Native macOS App
+### Option 1: Download & Install via Terminal (macOS Apple Silicon, 14.2+)
 
-Double-click `Spotytube.app` in Finder, or run:
+Run this command in **Terminal** to download `QELORA-2.7.3.dmg`, install `QELORA.app` to `/Applications`, and launch it:
 
 ```bash
-cd /Users/parvez/.gemini/antigravity/scratch/SpotifyYTMusic
-open Spotytube.app
+curl -fL "https://github.com/esparvez113/QELORA/releases/download/v2.7.3/QELORA-2.7.3.dmg" -o ~/Downloads/QELORA-2.7.3.dmg && \
+MNT=$(mktemp -d /tmp/qelora.XXXXXX) && \
+hdiutil attach ~/Downloads/QELORA-2.7.3.dmg -nobrowse -readonly -mountpoint "$MNT" -quiet && \
+rm -rf /Applications/QELORA.app && \
+ditto "$MNT/QELORA.app" /Applications/QELORA.app && \
+xattr -cr /Applications/QELORA.app && \
+hdiutil detach "$MNT" -quiet && rmdir "$MNT" && \
+open /Applications/QELORA.app
 ```
 
-### Option 2: Rebuild Application from Source
+Or download only the `.dmg` to `~/Downloads` and open it manually:
 
 ```bash
-cd /Users/parvez/.gemini/antigravity/scratch/SpotifyYTMusic
+curl -fL "https://github.com/esparvez113/QELORA/releases/download/v2.7.3/QELORA-2.7.3.dmg" -o ~/Downloads/QELORA-2.7.3.dmg && open ~/Downloads/QELORA-2.7.3.dmg
+```
+
+> If you already installed `QELORA.app` manually and macOS shows a Gatekeeper prompt, run:
+> ```bash
+> xattr -cr /Applications/QELORA.app && open /Applications/QELORA.app
+> ```
+
+### Option 2: Clone & Build from Source
+
+Requires Apple Silicon macOS 14.2+ with Xcode Command Line Tools (`swiftc`) and `node`, `yt-dlp`, `ffmpeg` placed in `vendor/bin/`:
+
+```bash
+git clone https://github.com/esparvez113/QELORA.git
+cd QELORA
 ./build-app.sh
-open Spotytube.app
+open QELORA.app
 ```
 
 ---
