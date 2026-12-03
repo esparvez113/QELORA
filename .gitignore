@@ -1,0 +1,19 @@
+.DS_Store
+**/.DS_Store
+
+# Built app bundles & Android binaries
+QELORA.app/
+Spotytube.app/
+*.apk
+*.idsig
+android/build/
+
+# Vendor toolchains & dependencies
+vendor/
+node_modules/
+
+# Signing keystores & secrets
+*.keystore
+*.jks
+.env
+.env.*

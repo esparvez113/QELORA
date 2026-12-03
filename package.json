@@ -1,0 +1,22 @@
+{
+  "name": "spotytube",
+  "version": "1.0.0",
+  "description": "Spotify-like macOS music player that streams audio from YouTube in MP3 format with zero video playback.",
+  "main": "src/server/server.js",
+  "scripts": {
+    "start": "node src/server/server.js",
+    "build": "./build-app.sh",
+    "open": "open Spotytube.app",
+    "app": "./build-app.sh && open Spotytube.app"
+  },
+  "keywords": [
+    "spotify",
+    "youtube",
+    "music",
+    "mp3",
+    "streaming",
+    "macos"
+  ],
+  "author": "",
+  "license": "MIT"
+}

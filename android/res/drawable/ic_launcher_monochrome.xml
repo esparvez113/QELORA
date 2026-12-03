@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Crisp slanted Apple Music beamed eighth-note centered inside Android 66dp safe zone -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M43.8,34.4 C43.8,32.7 45.0,31.3 46.7,31.0 L71.2,26.6 C73.2,26.2 75.0,27.7 75.0,29.8 L75.0,64.8 C75.0,70.2 70.1,74.4 63.9,74.4 C58.3,74.4 54.0,70.7 54.0,66.0 C54.0,61.3 58.3,57.6 63.9,57.6 C66.2,57.6 68.3,58.2 69.9,59.3 L69.9,38.9 L48.9,42.7 L48.9,69.8 C48.9,75.2 44.0,79.4 37.8,79.4 C32.2,79.4 27.9,75.7 27.9,71.0 C27.9,66.3 32.2,62.6 37.8,62.6 C40.1,62.6 42.2,63.2 43.8,64.3 Z" />
+</vector>

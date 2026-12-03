@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <title>QELORA Remote</title>
+  <style>
+    :root { --bg:#0e0e11; --card:#1a1a1f; --border:rgba(255,255,255,0.1); --text:#f5f5f7; --sub:#9898a3; --accent:#28cd41; --blue:#0a84ff; }
+    * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+    body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Roboto,sans-serif; min-height:100dvh; display:flex; flex-direction:column; padding:max(18px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom)); gap:18px; }
+    .top { display:flex; align-items:center; justify-content:space-between; }
+    .brand { font-size:13px; font-weight:700; letter-spacing:0.14em; color:var(--accent); }
+    .badge { font-size:12px; color:var(--sub); background:var(--card); border:1px solid var(--border); padding:5px 11px; border-radius:999px; display:inline-flex; align-items:center; gap:6px; }
+    .dot { width:7px; height:7px; border-radius:50%; background:var(--accent); }
+    .art-wrap { width:min(280px, 68vw); aspect-ratio:1/1; margin:4px auto 0; border-radius:20px; overflow:hidden; background:var(--card); border:1px solid var(--border); box-shadow:0 18px 40px rgba(0,0,0,0.45); }
+    .art-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
+    .art-wrap img.yt { transform:scale(1.36); }
+    .meta { text-align:center; padding:0 8px; }
+    .title { font-size:21px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .artist { font-size:14px; color:var(--sub); margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .scrub { display:flex; flex-direction:column; gap:6px; }
+    input[type=range] { -webkit-appearance:none; width:100%; height:6px; border-radius:999px; background:rgba(255,255,255,0.18); outline:none; }
+    input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:18px; height:18px; border-radius:50%; background:var(--accent); }
+    .times { display:flex; justify-content:space-between; font-size:11px; color:var(--sub); font-variant-numeric:tabular-nums; }
+    .controls { display:flex; align-items:center; justify-content:center; gap:26px; }
+    button { border:none; background:none; color:inherit; cursor:pointer; }
+    .cbtn { width:46px; height:46px; border-radius:50%; background:var(--card); border:1px solid var(--border); display:inline-flex; align-items:center; justify-content:center; }
+    .pbtn { width:64px; height:64px; border-radius:50%; background:var(--accent); color:#000; display:inline-flex; align-items:center; justify-content:center; }
+    .vol-row { display:flex; align-items:center; gap:12px; background:var(--card); border:1px solid var(--border); padding:10px 14px; border-radius:14px; }
+    .search-box { display:flex; gap:8px; }
+    .search-box input { flex:1; height:42px; border-radius:12px; border:1px solid var(--border); background:var(--card); color:var(--text); padding:0 14px; font-size:14px; outline:none; }
+    .search-box button { height:42px; padding:0 16px; border-radius:12px; background:var(--blue); color:#fff; font-weight:600; font-size:13px; }
+    .results { display:flex; flex-direction:column; gap:8px; }
+    .row { display:flex; align-items:center; gap:12px; padding:8px 10px; border-radius:12px; background:var(--card); border:1px solid var(--border); }
+    .row img { width:44px; height:44px; border-radius:8px; object-fit:cover; }
+    .row-info { flex:1; min-width:0; }
+    .row-t { font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .row-a { font-size:12px; color:var(--sub); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand">QELORA REMOTE</div>
+    <div class="badge"><span class="dot"></span><span id="devName">Connecting...</span></div>
+  </div>
+  <div class="art-wrap"><img id="art" src="assets/figma/art-blue-hour.png" alt=""></div>
+  <div class="meta">
+    <div class="title" id="title">No track playing</div>
+    <div class="artist" id="artist">Tap play or search below</div>
+  </div>
+  <div class="scrub">
+    <input type="range" id="seekRange" min="0" max="100" value="0">
+    <div class="times"><span id="curTime">0:00</span><span id="totTime">0:00</span></div>
+  </div>
+  <div class="controls">
+    <button class="cbtn" id="prevBtn" aria-label="Previous"><svg viewBox="0 0 24 16" width="20" height="14" fill="currentColor"><path d="M11.6 1.6a1 1 0 0 1 1.4.9v11a1 1 0 0 1-1.5.86l-9.2-5.5a1 1 0 0 1 0-1.72l9.3-5.54zm10.4 0a1 1 0 0 1 1.4.9v11a1 1 0 0 1-1.5.86l-9.2-5.5a1 1 0 0 1 0-1.72l9.3-5.54z"/></svg></button>
+    <button class="pbtn" id="playBtn" aria-label="Play/Pause"><svg id="pIcon" viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M7 4.8v14.4a.8.8 0 0 0 1.22.68l11.4-7.2a.8.8 0 0 0 0-1.36L8.22 4.12A.8.8 0 0 0 7 4.8z"/></svg></button>
+    <button class="cbtn" id="nextBtn" aria-label="Next"><svg viewBox="0 0 24 16" width="20" height="14" fill="currentColor"><path d="M2.4 1.6A1 1 0 0 0 1 2.5v11a1 1 0 0 0 1.5.86l9.2-5.5a1 1 0 0 0 0-1.72L2.4 1.6zm10.4 0a1 1 0 0 0-1.4.9v11a1 1 0 0 0 1.5.86l9.2-5.5a1 1 0 0 0 0-1.72l-9.3-5.54z"/></svg></button>
+  </div>
+  <div class="vol-row">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M11 5L6 9H2.5a.5.5 0 0 0-.5.5v5a.5.5 0 0 0 .5.5H6l5 4V5zm4.54 3.46a5 5 0 0 1 0 7.08l-1.42-1.42a3 3 0 0 0 0-4.24l1.42-1.42z"/></svg>
+    <input type="range" id="volRange" min="0" max="100" value="80">
+  </div>
+  <form class="search-box" id="sForm">
+    <input type="text" id="sInput" placeholder="Search song to play on device..." autocomplete="off">
+    <button type="submit">Play</button>
+  </form>
+  <div class="results" id="results"></div>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const token = params.get('token') || '';
+    const art = document.getElementById('art'), titleEl = document.getElementById('title'), artistEl = document.getElementById('artist');
+    const devName = document.getElementById('devName'), seekRange = document.getElementById('seekRange');
+    const curTime = document.getElementById('curTime'), totTime = document.getElementById('totTime');
+    const volRange = document.getElementById('volRange'), pIcon = document.getElementById('pIcon');
+    let lastDur = 0, dragging = false;
+
+    const fmt = s => { s = Math.max(0, Math.floor(s||0)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+    const sendCmd = (type, extra={}) => fetch('/api/remote/command', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ token, type, ...extra })
+    }).catch(()=>{});
+
+    function render(st) {
+      if (!st) return;
+      devName.textContent = st.deviceName || 'QELORA';
+      if (st.track) {
+        titleEl.textContent = st.track.title || 'Unknown';
+        artistEl.textContent = st.track.artist || '';
+        const src = st.track.thumbnail || 'assets/figma/art-blue-hour.png';
+        if (art.src !== src) { art.src = src; art.classList.toggle('yt', /ytimg|youtube/.test(src)); }
+      }
+      lastDur = Number(st.duration || (st.track && st.track.duration) || 0);
+      if (!dragging) {
+        curTime.textContent = fmt(st.currentTime);
+        totTime.textContent = fmt(lastDur);
+        seekRange.max = String(Math.max(1, Math.floor(lastDur)));
+        seekRange.value = String(Math.floor(st.currentTime || 0));
+      }
+      if (typeof st.volume === 'number' && document.activeElement !== volRange) {
+        volRange.value = String(Math.round(st.volume * 100));
+      }
+      pIcon.innerHTML = st.isPlaying
+        ? '<rect x="6" y="4.5" width="4.4" height="15" rx="1.4"/><rect x="13.6" y="4.5" width="4.4" height="15" rx="1.4"/>'
+        : '<path d="M7 4.8v14.4a.8.8 0 0 0 1.22.68l11.4-7.2a.8.8 0 0 0 0-1.36L8.22 4.12A.8.8 0 0 0 7 4.8z"/>';
+    }
+
+    document.getElementById('playBtn').onclick = () => sendCmd('toggle');
+    document.getElementById('nextBtn').onclick = () => sendCmd('next');
+    document.getElementById('prevBtn').onclick = () => sendCmd('prev');
+    seekRange.oninput = () => { dragging = true; curTime.textContent = fmt(seekRange.value); };
+    seekRange.onchange = () => { dragging = false; sendCmd('seek', { value: Number(seekRange.value) }); };
+    volRange.oninput = () => sendCmd('volume', { value: Number(volRange.value) / 100 });
+
+    document.getElementById('sForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const q = document.getElementById('sInput').value.trim();
+      if (!q) return;
+      const r = await fetch('/api/search?q=' + encodeURIComponent(q) + '&limit=8').then(x=>x.json()).catch(()=>({results:[]}));
+      const box = document.getElementById('results');
+      box.innerHTML = '';
+      (r.results || []).forEach(t => {
+        const div = document.createElement('div');
+        div.className = 'row';
+        div.innerHTML = `<img src="${t.thumbnail||''}" alt=""><div class="row-info"><div class="row-t"></div><div class="row-a"></div></div>`;
+        div.querySelector('.row-t').textContent = t.title;
+        div.querySelector('.row-a').textContent = t.artist || '';
+        div.onclick = () => sendCmd('playTrack', { track: t });
+        box.appendChild(div);
+      });
+    };
+
+    fetch('/api/remote/state').then(r=>r.json()).then(render).catch(()=>{});
+    try {
+      const es = new EventSource('/api/remote/events?role=remote');
+      es.addEventListener('state', ev => { try { render(JSON.parse(ev.data)); } catch(e){} });
+    } catch(e) {
+      setInterval(() => fetch('/api/remote/state').then(r=>r.json()).then(render).catch(()=>{}), 1500);
+    }
+  </script>
+</body>
+</html>
