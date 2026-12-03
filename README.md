@@ -1,3 +1,13 @@
+# QELORA — macOS & Android Music Player
+
+## ⬇️ Download
+
+- **macOS (Apple Silicon, macOS 14.2+)**: [Download `QELORA-2.7.3.dmg`](https://github.com/esparvez113/QELORA/releases/download/v2.7.3/QELORA-2.7.3.dmg)
+  - Open the `.dmg` and drag `QELORA.app` into `Applications`.
+  - Rebuild `.app` or `.dmg` locally from source: `./build-app.sh` and `./build-dmg.sh`
+
+---
+
 # Spotytube — Spotify Desktop Experience for macOS (YouTube to MP3)
 
 **Spotytube** is a full-featured macOS music application built directly to look, feel, and function like **Spotify Desktop**, streaming YouTube songs and music videos in pure **MP3 audio format** with zero video playback or video lag.

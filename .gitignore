@@ -4,6 +4,7 @@
 # Built app bundles & Android binaries
 QELORA.app/
 Spotytube.app/
+*.dmg
 *.apk
 *.idsig
 android/build/
